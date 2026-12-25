@@ -1,0 +1,20 @@
+name: Build EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run build script
+        run: .\build.bat
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Minecraft-Fishing-Bot
+          path: '**\Release\*.exe'
